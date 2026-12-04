@@ -1,0 +1,43 @@
+from pypdf import PdfReader
+
+def chunking(file_name):
+    reader = PdfReader(file_name)
+    chunks = []
+    content = ''
+    heading = ''
+    pages = []
+
+    for i in range(0,25):
+        page = reader.pages[i]
+        text = page.extract_text()
+        lines_list = text.splitlines() #this has a list of lines
+        for line in lines_list:
+            text = line.strip()
+            if text !='' and len(text)<40 and not text.endswith('.'):
+                if heading != '':
+                    chunks.append({
+                        'title':heading,
+                        'page_number':pages,
+                        'text':content.strip()
+                    })
+                heading = text
+                content = ''
+                pages = []
+            else:
+                content += " " + text
+                if i not in pages:
+                    pages.append(i)
+
+
+    chunks.append({
+        'title':heading,
+        'page_number':pages,
+        'text':content.strip()
+    })  #for the last chunk
+
+    final_chunks = []
+    for chunk in chunks:
+        if chunk['text'].strip() != '':
+            final_chunks.append(chunk)
+
+    return final_chunks
