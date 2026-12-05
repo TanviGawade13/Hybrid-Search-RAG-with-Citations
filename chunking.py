@@ -43,10 +43,10 @@ def chunking(file_name):
 
     documents = []
 
-    for chunk in chunks:
+    for chunk in final_chunks:
         doc = Document(
             page_content=chunk['text'],
-            metadata={'title':chunk['title'],'page_number':chunk['page_number']}
+            metadata={'title':chunk['title'],'page_number': ", ".join(map(str, chunk['page_number']))}
         )
         documents.append(doc)
 
