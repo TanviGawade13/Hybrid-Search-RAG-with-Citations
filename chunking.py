@@ -1,4 +1,5 @@
 from pypdf import PdfReader
+from langchain_core.documents import Document
 
 def chunking(file_name):
     reader = PdfReader(file_name)
@@ -40,4 +41,13 @@ def chunking(file_name):
         if chunk['text'].strip() != '':
             final_chunks.append(chunk)
 
-    return final_chunks
+    documents = []
+
+    for chunk in chunks:
+        doc = Document(
+            page_content=chunk['text'],
+            metadata={'title':chunk['title'],'page_number':chunk['page_number']}
+        )
+        documents.append(doc)
+
+    return documents
