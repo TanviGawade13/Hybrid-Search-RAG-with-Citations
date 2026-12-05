@@ -28,3 +28,6 @@ def generate_id(docs):
 
 ids = generate_id(docs) #this contains a list of ids 
 vectorstore.add_documents(docs , ids=ids)  #docs is a list of documents and ids is a list of ids
+
+
+print(vectorstore._collection.count())
