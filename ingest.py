@@ -1,11 +1,8 @@
 from langchain_huggingface import HuggingFaceEmbeddings
 from chunking import chunking
 import hashlib
-import os 
-from dotenv import load_dotenv
 from langchain_chroma import Chroma
 
-load_dotenv()
 model_name = "sentence-transformers/all-MiniLM-L6-v2"
 file_name = 'symptoms.pdf'
 
