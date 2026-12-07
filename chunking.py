@@ -14,7 +14,7 @@ def chunking(file_name):
         lines_list = text.splitlines() #this has a list of lines
         for line in lines_list:
             text = line.strip()
-            if text !='' and len(text)<40 and not text.endswith('.'):
+            if text !='' and len(text)<50 and not text.endswith('.'):
                 if heading != '':
                     chunks.append({
                         'title':heading,
