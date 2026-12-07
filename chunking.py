@@ -1,6 +1,8 @@
 from pypdf import PdfReader
 from langchain_core.documents import Document
+from functools import lru_cache
 
+@lru_cache(maxsize=None)
 def chunking(file_name):
     reader = PdfReader(file_name)
     chunks = []
@@ -11,6 +13,7 @@ def chunking(file_name):
     for i in range(len(reader.pages)):
         page = reader.pages[i]
         text = page.extract_text() or  ""
+        page_num = i+1
         lines_list = text.splitlines() #this has a list of lines
         for line in lines_list:
             text = line.strip()
@@ -26,8 +29,8 @@ def chunking(file_name):
                 pages = []
             else:
                 content += " " + text
-                if i not in pages:
-                    pages.append(i)
+                if page_num not in pages:
+                    pages.append(page_num)
 
 
     chunks.append({

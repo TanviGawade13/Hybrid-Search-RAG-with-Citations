@@ -4,8 +4,12 @@ from dotenv import load_dotenv
 
 load_dotenv()
 llm_model_name = "openai/gpt-oss-20b"
+api_key = os.getenv('GROQ_API_KEY')
+if not api_key:
+    raise RuntimeError("GROQ_API_KEY is missing. Add it to your .env file.")
+
 llm = OpenAI(
-    api_key=os.getenv('GROQ_API_KEY'),
+    api_key=api_key,
     base_url="https://api.groq.com/openai/v1"
 )
 
