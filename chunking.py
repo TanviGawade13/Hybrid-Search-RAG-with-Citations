@@ -8,9 +8,9 @@ def chunking(file_name):
     heading = ''
     pages = []
 
-    for i in range(0,25):
+    for i in range(len(reader.pages)):
         page = reader.pages[i]
-        text = page.extract_text()
+        text = page.extract_text() or  ""
         lines_list = text.splitlines() #this has a list of lines
         for line in lines_list:
             text = line.strip()
